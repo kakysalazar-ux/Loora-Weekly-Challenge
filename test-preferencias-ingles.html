@@ -7,7 +7,7 @@ for(const k of ["title","intro","start","back","note","again","contact","home"])
 $("contact").href="mailto:s.r.valladolid@zmail.com?subject="+encodeURIComponent(t.subject);
 function draw(focus){$("counter").textContent=t.question+" "+(n+1)+" "+t.of+" "+qs.length;
 $("prompt").textContent=qs[n][0]; $("options").replaceChildren();
-for(let offset=0;offset<4;offset++){const k=(offset+n)%4,text=qs[n][k],label=document.createElement("label"),input=document.createElement("input");input.type="radio";input.name="preference";input.checked=answers[n]===k;input.addEventListener("change",()=>{answers[n]=k;$("next").disabled=false});label.append(input,document.createTextNode(text));$("options").append(label)}
+for(let offset=0;offset<4;offset++){const k=(offset+n)%4,text=qs[n][k+1],label=document.createElement("label"),input=document.createElement("input");input.type="radio";input.name="preference";input.checked=answers[n]===k;input.addEventListener("change",()=>{answers[n]=k;$("next").disabled=false});label.append(input,document.createTextNode(text));$("options").append(label)}
 $("back").hidden=n===0;$("next").disabled=answers[n]===undefined;$("next").textContent=n===qs.length-1?t.end:t.next;if(focus)$("prompt").focus()}
 $("start").onclick=()=>{$("welcome").hidden=true;$("quiz").hidden=false;draw(true)};
 $("back").onclick=()=>{if(n>0){n--;draw(true)}};
